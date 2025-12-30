@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Product</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+<div class="page">
+    <div class="card">
+        <h1>Delete Product</h1>
+
+        <form onsubmit="deleteProduct(event)">
+            <input id="id" placeholder="Product ID" required>
+            <button class="btn btn-danger">Delete</button>
+        </form>
+
+        <a class="back" href="/">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    function deleteProduct(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("id").value;
+
+        fetch("/products/" + id, {
+            method: "DELETE"
+        })
+        .then(() => {
+            alert("Product Deleted");
+            document.querySelector("form").reset();
+        })
+        .catch(err => console.error("Error deleting product:", err));
+    }
+</script>
+
+</body>
+</html>

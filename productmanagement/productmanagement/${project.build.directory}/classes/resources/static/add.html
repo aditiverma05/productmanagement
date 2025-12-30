@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <h1>Add Student</h1>
+
+        <form onsubmit="addStudent(event)">
+            <input id="name" placeholder="Student Name" required>
+            <input id="course" placeholder="Course" required>
+            <button class="btn btn-primary">Add Student</button>
+        </form>
+
+        <a class="back" href="/">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    function addStudent(e) {
+        e.preventDefault();
+
+        fetch("/students", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: document.getElementById("name").value,
+                course: document.getElementById("course").value
+            })
+        })
+        .then(res => res.json())
+        .then(() => {
+            alert("Student Added");
+            document.querySelector("form").reset();
+        });
+    }
+</script>
+
+</body>
+</html>

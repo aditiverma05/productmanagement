@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>View Products</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+        <h1>Products List</h1>
+
+        <table id="productTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <a class="back" href="/">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    fetch("/products")
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.querySelector("#productTable tbody");
+            tbody.innerHTML = "";
+
+            data.forEach(p => {
+                const row = `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.name}</td>
+                        <td>${p.price}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        })
+        .catch(error => {
+            console.error("Error loading products:", error);
+        });
+</script>
+
+</body>
+</html>

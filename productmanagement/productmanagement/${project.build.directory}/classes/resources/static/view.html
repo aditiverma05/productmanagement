@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>View Students</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<div class="page">
+    <div class="card">
+        <h1>Students List</h1>
+
+        <table id="studentTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- rows will come here -->
+            </tbody>
+        </table>
+
+        <a class="back" href="/">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    fetch("/students")
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.querySelector("#studentTable tbody");
+
+            tbody.innerHTML = ""; // clear old rows
+
+            data.forEach(student => {
+                const row = `
+                    <tr>
+                        <td>${student.id}</td>
+                        <td>${student.name}</td>
+                        <td>${student.course}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        })
+        .catch(error => {
+            console.error("Error loading students:", error);
+        });
+</script>
+
+</body>
+</html>

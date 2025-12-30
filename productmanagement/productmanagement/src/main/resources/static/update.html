@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Update Product</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+
+<body>
+<div class="page">
+    <div class="card">
+        <h1>Update Product</h1>
+
+        <form onsubmit="updateProduct(event)">
+            <input id="id" placeholder="Product ID" required>
+            <input id="name" placeholder="New Name" required>
+            <input id="price" placeholder="New Price" required>
+
+            <button class="btn btn-success">Update</button>
+        </form>
+
+        <a class="back" href="/">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    function updateProduct(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("id").value;
+
+        fetch("/products/" + id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: document.getElementById("name").value,
+                price: document.getElementById("price").value
+            })
+        })
+        .then(res => res.json())
+        .then(() => alert("Product Updated"))
+        .catch(() => alert("Failed to update"));
+    }
+</script>
+
+</body>
+</html>
